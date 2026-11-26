@@ -1,0 +1,10 @@
+CONTEXT.md
+.venv/
+app/weights/
+*.pt
+__pycache__/
+.ipynb_checkpoints/
+starter/data/
+starter/results/
+.DS_Store
+*.pdf

@@ -1,0 +1,16 @@
+[project]
+name = "genai-assignment-4"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "datasets>=5.2.0",
+    "diffusers>=0.43.0",
+    "gradio>=6.32.0",
+    "matplotlib>=3.11.2",
+    "nbformat>=5.11.1",
+    "numpy>=2.5.5",
+    "pillow>=13.0.0",
+    "rouge-score>=0.1.2",
+    "torch>=2.15.0",
+    "transformers>=5.24.1",
+]
