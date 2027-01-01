@@ -6,14 +6,36 @@ Assignment 4 for Generative AI (Fall 2026). Four models, each trained and evalua
 |---|---|---|---|---|
 | A | Masked autoencoder (ViT, 75% masking) | EuroSAT RGB | `part_a_mae/part_a_mae.ipynb` | `part_a_mae/mae.py` |
 | B | Variational autoencoder (latent size 16) | UHaT characters | `part_b_vae/part_b_vae.ipynb` | `part_b_vae/vae.py` |
-| C | Class-conditional DDPM | UHaT characters | `part_c_diffusion/part_c_diffusion.ipynb` | `part_c_diffusion/diffusion.py` |
+| C | Class-conditional DDPM (schedule, loss and sampler written by hand; U-Net from `diffusers`) | UHaT characters | `part_c_diffusion/part_c_diffusion.ipynb` | `part_c_diffusion/diffusion.py` |
 | D | RAG: MiniLM retriever + Qwen2.5-1.5B-Instruct | BioASQ (mini) | `part_d_rag/part_d_rag.ipynb` | `part_d_rag/rag.py` |
 
 The model code in each `.py` file is the same code as the model cell in its notebook (`python tools/check_sync.py` checks this). Notebooks hold the training and evaluation code. The starter files in `starter/` are the ones from the assignment, unchanged.
 
 Team: one member. Both human evaluations (diffusion blind test, RAG answer review) were done by a single rater.
 
-Blog: [BLOG LINK] | LinkedIn: [LINKEDIN LINK] | Weights: https://huggingface.co/aimen-ameer/genai-assignment-4
+Weights: https://huggingface.co/aimen-ameer/genai-assignment-4
+
+Blog: [Generative Modelling: MAEs, VAEs, Diffusion & RAG](https://medium.com/@aimo.malik77/generative-modelling-maes-vaes-diffusion-rag-46271f18183b)
+
+## At a glance
+
+**MAE** reconstructs EuroSAT tiles from 25% of their patches (masked input, reconstruction, original):
+
+![MAE reconstructions](results/figures/fig1_reconstructions.png)
+
+**VAE** walks its 16-dimensional latent space from one Urdu character to another:
+
+![VAE interpolation](results/figures/fig2_interpolation.png)
+
+**DDPM** turns noise into a character over 1,000 reverse steps:
+
+![DDPM denoising](results/figures/fig3_denoising.png)
+
+**RAG** retrieval recall on 707 BioASQ test questions:
+
+![Recall at k](results/figures/fig4_recall_at_k.png)
+
+All 40 classes of generated characters are in [`results/figures/fig3_samples.png`](results/figures/fig3_samples.png).
 
 ## Repository layout
 
@@ -66,12 +88,12 @@ First-launch notes:
 - The RAG tab downloads MiniLM and Qwen2.5-1.5B-Instruct (about 3 GB) on first use.
 - The app uses an Apple GPU (MPS) when available and falls back to the CPU. Diffusion sampling (1,000 steps) took about 22 ms per step on MPS in a quick check.
 
-Screenshots:
-
+<!-- App screenshots: save them as results/screenshots/{mae,vae,diffusion,rag}.png and uncomment.
 ![MAE tab](results/screenshots/mae.png)
 ![VAE tab](results/screenshots/vae.png)
 ![Diffusion tab](results/screenshots/diffusion.png)
 ![RAG tab](results/screenshots/rag.png)
+-->
 
 ## Results
 
